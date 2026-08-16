@@ -179,7 +179,17 @@ You can add other data types, but note that:
 - The former is mandatory. If you wish to have it default to nothing, specify `KeyCode.None`. The latter is optional.
 - Construction example for `Ctrl`+`A`:
   ```csharp
-  new Keybind(KeyCode.A, KeyCode.LeftCtrl)
+  var bind = new Keybind(KeyCode.A, KeyCode.LeftCtrl);
+  ```
+- Subscribing to bind presses:
+  ```csharp
+  var bindSetting = CreateSetting("settingId", "Select all", $"Keybind to switch to select all items", bind);
+  bindSetting.OnPress += SomeAction;
+
+  // Somewhere accessible
+  private void SomeAction() {
+    // Do stuff here
+  }
   ```
 
 #### `EnemyList`
