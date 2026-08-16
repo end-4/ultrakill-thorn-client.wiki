@@ -1,6 +1,7 @@
 # 0. Before you read this
 
-Please read the [Modules](https://github.com/end-4/ultrakill-thorn-client/wiki/Modules) page first, since HUD modules are also modules
+You might want to read the [Modules](https://github.com/end-4/ultrakill-thorn-client/wiki/Modules) page first, since HUD modules are also modules. 
+Or I guess you can grab an example below and start messing around, your choice.
 
 # 1. An overview
 
