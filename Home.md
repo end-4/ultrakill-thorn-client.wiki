@@ -2,7 +2,7 @@
 
 Thorn is meant to be a collection of (small) utilities and HUD indicators. To support this, it includes a configuration system built from the ground up with a compact UI to scale with a huge number of (micro-)modules, and a flexible widget system. This page will help you decide whether Thorn is for you as a developer.
 
-Wanna start right away? [Modules/Config](https://github.com/end-4/ultrakill-thorn-client/wiki/Modules), [HUD modules](https://github.com/end-4/ultrakill-thorn-client/wiki/HUD-Modules)
+Wanna start right away?  [Modules/Config](https://github.com/end-4/ultrakill-thorn-client/wiki/Modules)  |  [HUD modules](https://github.com/end-4/ultrakill-thorn-client/wiki/HUD-Modules)
 
 ## Config system
 
@@ -33,7 +33,7 @@ Is Thorn for you? Start here: [Modules](https://github.com/end-4/ultrakill-thorn
 
 ## HUD system
 
-To date, Thorn is the only HUD system library we know of for ULTRAKILL. If you're looking to create HUD elements that are freely draggable and can be anchored to the sides, try it!
+Currently, Thorn is the only HUD system library for ULTRAKILL that's working and released under an open license. If you're looking to create HUD elements that are freely draggable and can be anchored to the sides, try it!
 
 [HUD Modules](https://github.com/end-4/ultrakill-thorn-client/wiki/HUD-Modules)
 
