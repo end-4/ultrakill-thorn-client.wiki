@@ -129,7 +129,7 @@ A few tips to keep it nice and accessible by other classes of your mod:
   `Instance = this;`
 
 An example is [Crossover](https://github.com/end-4/ultrakill-crossover)'s configuration module, [
-`CrossoverConfig.cs`](https://github.com/end-4/ultrakill-crossover/blob/thorn-config/CrossoverConfig.cs).
+`CrossoverConfig.cs`](https://github.com/end-4/ultrakill-crossover/blob/main/CrossoverConfig.cs).
 
 # 2. The details
 
