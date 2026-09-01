@@ -162,7 +162,7 @@ Thorn's own data types will be elaborated below)
 
 ### Custom data types
 
-See the Custom data types page
+See the [Custom data types & UI](https://github.com/end-4/ultrakill-thorn-client/wiki/Custom-data-types-&-menu-UI) page
 
 ### Thorn's data types
 
