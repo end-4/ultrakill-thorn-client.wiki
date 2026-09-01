@@ -1,4 +1,4 @@
-## Contributing guidlines
+## Contributing guidelines
 
 See [`CONTRIBUTING.md`](https://github.com/end-4/ultrakill-thorn-client/blob/main/CONTRIBUTING.md)
 
