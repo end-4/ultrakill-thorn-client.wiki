@@ -3,15 +3,15 @@
 
 # Adding a data type and/or UI for a data type
 
-## 1. Making the data type itself
+## 1. The data type itself
 
 It doesn't have to be anything special (as in there's no strictly required interface), 
-but to make sure it works well with the current system, 
-you should implement `IEquatable<YourDataType>`, for recognizing default values.
+but if you're implementing one, to make sure it works well with the current system, 
+you should implement `IEquatable<YOUR_DATA_TYPE>`, for recognizing default values.
 
 
 We will use Thorn's [`Keybind`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/Keybind.cs)
-as a running example. It includes a key and a modifier, and equality is the equality of both values. (when reading, ignore the ToString methods)
+as a running example. It includes a key and a modifier, and equality is the equality of both values. (you can ignore the ToString methods)
 
 ## 2. Making sure a data type works
 
@@ -60,6 +60,8 @@ The process is fairly similar to adding a JSON converter:
     ```
 
 # Adding only custom UI
+
+This is fairly similar to adding custom UI for settings, but now you have a "Configurable element" instead of a data type for a `Setting`
 
 ## 1. Making a "Configurable element"
 
