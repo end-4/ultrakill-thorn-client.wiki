@@ -1,3 +1,8 @@
+> [!NOTE]
+> When copying code from this page, remember to fill in the placeholder names that are in UNDERSCORE_SEPARATED_CAPS
+
+# Adding a data type and/or UI for a data type
+
 ## 1. Making the data type itself
 
 It doesn't have to be anything special (as in there's no strictly required interface), 
@@ -53,5 +58,44 @@ The process is fairly similar to adding a JSON converter:
     // ...
     UICreatorManager.RegisterUICreator(typeof(Setting<TARGET_DATA_TYPE>), new YOUR_UI_CREATOR_CLASS());
     ```
+
+# Adding only custom UI
+
+## 1. Making a "Configurable element"
+
+This is only an item that can be registered in a Module, not UI yet. Subclass the IConfigurable interface as follows,
+then implement the required functions as suggested by your IDE.
+Example: Thorn's [ConfigHeader](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/ConfigurableElements/ConfigHeader.cs)
+
+```csharp
+public class CUSTOM_MENU_ITEM : IConfigurableElement {
+  // Implement GUID, Name, Description...
+}
+```
+
+## 2. Assigning custom UI
+
+Implement a UI creator corresponding to your menu item. Example: Thorn's [ConfigHeaderUICreator](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/ConfigurableElements/ConfigHeaderUICreator.cs)
+
+```csharp
+public class CUSTOM_MENU_ITEM_UI_CREATOR : IConfigurableUICreator<CUSTOM_MENU_ITEM> {
+  // Implement CreateUI...
+}
+```
+
+Then specify it via this attribute on top of the menu item:
+
+```csharp
+[ConfigurableUICreator(typeof(CUSTOM_MENU_ITEM_UI_CREATOR))]
+```
+
+## 3. Using the custom UI element in your Module
+
+In the constructor, instantiate and register where you want it to be (as usual with settings and other built-in UI elements) as follows:
+
+```csharp
+var customUIElement = CUSTOM_MENU_ITEM(/*arguments...*/);
+RegisterElement(customUIElement); // Optionally specify `parent: someSettingGroup` if this is in a group
+```
 
 
