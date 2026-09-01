@@ -1,5 +1,5 @@
 Alright, let's get started. We'll show examples for most of what you'll need. Some finer details will be made clear by
-your IDE, and Thorn's own modules can also serve as examples.
+your IDE, and Thorn's own modules can also serve as examples. If anything is unclear along the way, please feel free to make questions/suggestions.
 
 # 0. Setting up Thorn for development
 
@@ -162,14 +162,7 @@ Thorn's own data types will be elaborated below)
 
 ### Custom data types
 
-You can add other data types, but note that:
-
-- The data type must be serializable to JSON by Newtonsoft's JSON library.
-  Either it has to be supported natively by the library,
-  or you have to annotate your custom data type with
-  `[JsonConverter(typeof(TheJsonConverterForYourCustomDataType))]`
-- Custom UI is not supported for now, but you can edit
-  the module's config file (and changes will reload live)
+See the Custom data types page
 
 ### Thorn's data types
 
