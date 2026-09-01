@@ -10,8 +10,8 @@ but if you're implementing one, to make sure it works well with the current syst
 you should implement `IEquatable<YOUR_DATA_TYPE>`, for recognizing default values.
 
 
-We will use Thorn's [`Keybind`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/Keybind.cs)
-as a running example. It includes a key and a modifier, and equality is the equality of both values. (you can ignore the ToString methods)
+The main example is Thorn's [`Keybind`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/Keybind.cs).
+It includes a key and a modifier, and equality is the equality of both values. (you can ignore the ToString methods)
 
 ## 2. Making sure a data type works
 
