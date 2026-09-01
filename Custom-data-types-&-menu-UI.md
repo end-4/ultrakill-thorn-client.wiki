@@ -1,8 +1,57 @@
-You can add other data types, but note that:
+## 1. Making the data type itself
 
-- The data type must be serializable to JSON by Newtonsoft's JSON library.
-  Either it has to be supported natively by the library,
-  or you have to annotate your custom data type with
-  `[JsonConverter(typeof(TheJsonConverterForYourCustomDataType))]`
-- Custom UI is not supported for now, but you can edit
-  the module's config file (and changes will reload live)
+It doesn't have to be anything special (as in there's no strictly required interface), 
+but to make sure it works well with the current system, 
+you should implement `IEquatable<YourDataType>`, for recognizing default values.
+
+
+We will use Thorn's [`Keybind`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/Keybind.cs)
+as a running example. It includes a key and a modifier, and equality is the equality of both values. (when reading, ignore the ToString methods)
+
+## 2. Making sure a data type works
+
+It must be serializable to JSON by Newtonsoft's JSON library by specifying a `JsonConverter`
+(for the steps below remember to write `using Newtonsoft.Json;`)
+
+- Write a `JsonConverter<YOUR_DATA_TYPE>` (subclass it and implement `WriteJson`/`ReadJson`). 
+  Example: Thorn's [`KeybindJsonConverter`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/KeybindJsonConverter.cs)
+- Then it depends:
+  - **For data types that you own**, add this attribute from the `Newtonsoft.Json` namespace on your data type. 
+    Example: Thorn's [`Keybind`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/Keybind.cs)
+    ```csharp
+    [JsonConverter(typeof(YOUR_JSON_CONVERTER_CLASS))]
+    ```
+  - **For data types that you don't own** (Unity's `Vector3` for example), you can manually register a `JsonConverter` globally.
+    **However**, doing this in your own mod is discouraged, as there may be conflicts.
+    We highly recommend contributing common converters to Thorn instead. But if you're adding one anyway, here's how:
+    ```csharp
+    using ThornClient.Managers;
+    // ...
+    ConfigManager.RegisterJsonConverter(new YOUR_JSON_CONVERTER_CLASS());
+    ```
+
+## 3. Adding custom UI to a data type
+
+Technically, not having UI is acceptable by Thorn's system, as it will simply not display any UI, 
+and loads saved values from the config file (with hot reload, even). But your average player probably won't care...
+
+The process is fairly similar to adding a JSON converter:
+
+- Write a class that implements `IConfigurableUICreator<Setting<TARGET_DATA_TYPE>>` (inherit and implement `CreateUI`).
+  Example: Thorn's [KeybindUICreator](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/KeybindUICreator.cs)
+    - Did I mention it's an UI creator for `Setting<TARGET_DATA_TYPE>` and not `TARGET_DATA_TYPE`? Because it's like that
+
+- Then it again depends on whether you own the data type:
+  - **You own the data type**: Specify this attribute on the data type.
+    Example: Thorn's [`Keybind`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/Keybind.cs)
+    ```csharp
+    [ConfigurableUICreator(typeof(YOUR_UI_CREATOR_CLASS))]
+    ```
+  - **You don't own the data type**: Again discouraged, but you can register it globally:
+    ```csharp
+    using ThornClient.Managers;
+    // ...
+    UICreatorManager.RegisterUICreator(typeof(Setting<TARGET_DATA_TYPE>), new YOUR_UI_CREATOR_CLASS());
+    ```
+
+
