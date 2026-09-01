@@ -42,7 +42,7 @@ and loads saved values from the config file (with hot reload, even). But your av
 
 The process is fairly similar to adding a JSON converter:
 
-- Write a class that implements `IConfigurableUICreator<Setting<TARGET_DATA_TYPE>>` (inherit and implement `CreateUI`).
+- Write a class that implements `IConfigurableUICreator<Setting<TARGET_DATA_TYPE>>` (inherit and implement `CreateUI` that returns a GameObject).
   Example: Thorn's [KeybindUICreator](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/KeybindUICreator.cs)
     - Did I mention it's an UI creator for `Setting<TARGET_DATA_TYPE>` and not `TARGET_DATA_TYPE`? Because it's like that
 
@@ -79,7 +79,7 @@ Implement a UI creator corresponding to your menu item. Example: Thorn's [Config
 
 ```csharp
 public class CUSTOM_MENU_ITEM_UI_CREATOR : IConfigurableUICreator<CUSTOM_MENU_ITEM> {
-  // Implement CreateUI...
+  // Implement CreateUI that returns a GameObject...
 }
 ```
 
