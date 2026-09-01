@@ -12,4 +12,4 @@ Mostly "managers and managed items" or whatever you call it. Notable managers/sy
 - `ProfileManager`: Handles switching profiles. Used by `ConfigManager`.
 - Other stuff are mostly shit I don't wanna copy paste everywhere
 
-Of course I won't explain everything in one written text. There's [DeepWiki](https://deepwiki.com/end-4/ultrakill-thorn-client) (I hope it does generate properly) for AI-generated documentation. You can ask it questions too, which could be pretty useful.
+Of course I won't explain everything in one written text. There's [DeepWiki](https://deepwiki.com/end-4/ultrakill-thorn-client) for AI-generated documentation. You can ask it questions too, which could be pretty useful.
