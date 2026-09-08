@@ -10,7 +10,7 @@ Wanna start right away?  [Modules/Config](https://github.com/end-4/ultrakill-tho
   - It features a compact hack-client-like UI that makes tuning settings fast and observable live
   - Powerful config values: 
     - `Keybind`s allow modifiers (like Ctrl+C) and can be subscribed easily with `+= YourMethod`
-    - `EnhancedColor` supports rainbow pulse (available on git, to be released in 0.4.0)
+    - `EnhancedColor` supports rainbow pulse
 
 - Downsides:
   - It's not purely a config system, as we ship a range of modules by default. But there's module search, so your config entry will always be accessible when needed.
