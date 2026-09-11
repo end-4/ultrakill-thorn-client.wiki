@@ -142,57 +142,22 @@ so we strongly recommend you go through this section.
 We declare `Setting`s and optionally attach UI hints,
 and the menu will generate the config UI accordingly.
 
-Currently, it's not possible to add your own UI,
-but this is planned in the future.
-
 As seen above, you can add a setting to a `Module` with `CreateSetting(guid, name, description, defaultValue)`.
 
 ### Supported data types
 
-While `Setting<T>` allows any type at compile time, but not all will work. Types that are supported by default are: (
-Thorn's own data types will be elaborated below)
+While `Setting<T>` allows any type at compile time, not all will work. Ones that will:
 
 - `bool`
 - `int` and `float`
 - `string`
 - Enum types: you can declare `enum MyEnumType` then `Setting<MyEnumType>`
-- `Keybind` (in `ThornClient.Core.DataTypes`)
-- `EnemyList` (in `ThornClient.Core.DataTypes`)
-- `Color` (in `UnityEngine`)
-
-### Custom data types
-
-See the [Custom data types & UI](https://github.com/end-4/ultrakill-thorn-client/wiki/Custom-data-types-&-menu-UI) page
-
-### Thorn's data types
-
-#### `Keybind`
-
-- Contains a `Key` and a `Modifier`, both are `KeyCodes`
-- The former is mandatory. If you wish to have it default to nothing, specify `KeyCode.None`. The latter is optional.
-- Construction example for `Ctrl`+`A`:
-  ```csharp
-  var bind = new Keybind(KeyCode.A, KeyCode.LeftCtrl);
-  ```
-- Subscribing to bind presses:
-  ```csharp
-  var bindSetting = CreateSetting("settingId", "Select all", $"Keybind to switch to select all items", bind);
-  bindSetting.OnPress += SomeAction;
-
-  // Somewhere accessible
-  private void SomeAction() {
-    // Do stuff here
-  }
-  ```
-
-#### `EnemyList`
-
-- It's a set of `EnemyType`s. Good for filtering out which enemies get special treatment, for example always have a
-  tracer toward Mindflayers...
-- Construction example:
-  ```csharp
-  new EnemyList([EnemyType.Filth, EnemyType.Gabriel])
-  ```
+- `Color` (in `UnityEngine`) (**however** we highly recommend using Thorn's `EnhancedColor`)
+- Thorn's data types (for usage see [Custom data types](https://github.com/end-4/ultrakill-thorn-client/wiki/Custom-data-types-&-menu-UI) page)
+  - `Keybind` (in `ThornClient.Core.DataTypes`)
+  - `EnemyList` (in `ThornClient.Core.DataTypes`)
+  - `EnhancedColor` (in `ThornClient.Core.DataTypes`)
+- Or your own! See [Custom data types & UI](https://github.com/end-4/ultrakill-thorn-client/wiki/Custom-data-types-&-menu-UI) page
 
 ### Reacting to changes
 
