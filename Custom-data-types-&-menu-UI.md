@@ -100,4 +100,54 @@ var customUIElement = CUSTOM_MENU_ITEM(/*arguments...*/);
 RegisterElement(customUIElement); // Optionally specify `parent: someSettingGroup` if this is in a group
 ```
 
+# Thorn's built-in data types
+
+## `Keybind`
+
+- Contains a `Key` and a `Modifier`, both are `KeyCodes`
+- The former is mandatory. If you wish to have it default to nothing, specify `KeyCode.None`. The latter is optional.
+- Construction example for `Ctrl`+`A`:
+  ```csharp
+  var bind = new Keybind(KeyCode.A, KeyCode.LeftCtrl);
+  ```
+- Subscribing to bind presses:
+  ```csharp
+  var bindSetting = CreateSetting("settingId", "Select all", $"Keybind to switch to select all items", bind);
+  bindSetting.OnPress += SomeAction;
+
+  // Somewhere accessible
+  private void SomeAction() {
+    // Do stuff here
+  }
+  ```
+
+## `EnemyList`
+
+- It's a set of `EnemyType`s. Good for filtering out which enemies get special treatment, for example always have a
+  tracer toward Mindflayers...
+- Construction example:
+  ```csharp
+  new EnemyList([EnemyType.Filth, EnemyType.Gabriel])
+  ```
+
+## `EnhancedColor`
+
+- Construction example: 
+```csharp
+var ecolor = new EnhancedColor(R_VALUE, G_VALUE, B_VALUE); // Just like Color
+var ecolor1 = new EnhancedColor(Color.green); // You can use an existing Color too
+var ecolor2 = new EnhancedColor(Color.green, mode: EnhancedColorMode.HuePulse); // This gives a hue pulse
+```
+- Get a regular Color: `ecolor.GetCurrentColor()`
+- Usage in a setting and subscribing to changes:
+```csharp
+Setting<EnhancedColor> myColor = CreateSetting("myColor", "Example color", "Enhanced color description", new EnhancedColor(1f, 0.9f, 0.3f, mode: EnhancedColorMode.HuePulse));
+myColor.OnChanged += UpdateDisplayColor; // This is standard for normal settings
+myColor.OnEffectiveValueChanged += UpdateDisplayColor; // This is necessary for hue pulse changes
+
+void UpdateDisplayColor() {
+    // do stuff
+}
+```
+
 
