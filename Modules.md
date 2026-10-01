@@ -1,4 +1,4 @@
-Alright, let's get started. We'll show examples for most of what you'll need. Some finer details will be made clear by
+We'll show examples for most of what you'll need. Some finer details will be made clear by
 your IDE, and Thorn's own modules can also serve as examples. If anything is unclear along the way, please feel free to make questions/suggestions.
 
 # 0. Setting up Thorn for development
