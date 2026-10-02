@@ -7,7 +7,7 @@ your IDE, and Thorn's own modules can also serve as examples. If anything is unc
    If you don't, take a look at the [Ultramodding wiki](https://ultramodding.github.io/docs/getting-started)
 1. Grab the latest release of Thorn Core from [Thunderstore](https://thunderstore.io/c/ultrakill/p/end_4/Thorn_Core)
    or [GitHub](https://github.com/end-4/ultrakill-thorn-client/releases)
-2. From the zip package, extract `plugins/ThornClient.dll` and `plugins/ThornClient.xml`
+2. From the zip package, extract `plugins/Thorn_Core/ThornClient.dll` and `plugins/Thorn_Core/ThornClient.xml`
 3. Reference `ThornClient.dll` in your mod project. The `.xml` should sit in the same folder for documentation.
 4. If you have a BaseUnityPlugin for your mod, declare Thorn as a dependency to make sure it (and any Module)
    loads before your plugin: `[BepInDependency("com.github.end-4.thornClient")]`
