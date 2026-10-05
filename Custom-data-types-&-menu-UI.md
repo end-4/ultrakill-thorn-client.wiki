@@ -150,4 +150,12 @@ void UpdateDisplayColor() {
 }
 ```
 
+## `FilePath` and `FolderPath`
+
+- Basically a string wrapped in an object and offers a file/folder picker in the UI
+- Both are the same in code usage, but the file picker for the former restricts to file paths and for the latter folder paths.
+  This is more foolproof than letting users type a path manually, but you should still perform checks,
+  because for example the chosen folder might be deleted externally
+- Construction: `var myFilePath = new FilePath("/path/to/file")`, same for `FolderPath`
+- Usage: For a string access the `Path` property, e.g. `myFilePath.Path`
 
