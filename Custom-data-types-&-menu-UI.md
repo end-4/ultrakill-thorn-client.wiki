@@ -8,6 +8,7 @@
 It doesn't have to be anything special (as in there's no strictly required interface), 
 but if you're implementing one, to make sure it works well with the current system, 
 you should implement `IEquatable<YOUR_DATA_TYPE>`, for recognizing default values.
+In Rider, functions for this interface can be automatically generated (idk about Visual Studio)
 
 
 The main example is Thorn's [`Keybind`](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Core/DataTypes/Keybind.cs).
