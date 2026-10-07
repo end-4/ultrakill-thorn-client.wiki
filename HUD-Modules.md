@@ -103,20 +103,20 @@ public class BoundedValueHpIndicator : BoundedValueHudModule {
 With this, you can actually design your UI!
 You probably want to use the Unity editor to create it, for your sanity.
 
-You want to subclass `FramedHudModule` and implement this method. 
+Subclass `FramedHudModule` and implement this method. 
 It should return the GameObject with the UI element (containing controller components if needed).
 ```csharp
 protected abstract GameObject CreateContentObject();
 ```
 
 Things to remember:
-- The content UI must have a preferred size. You can use
+- The content UI **must have a minimum size**. You can use
   a ContentSizeFitter, a Layout element, or a Layout group for this.
 - If your item is a single horizontal row, we recommend the height to be 45
   so it aligns well with vanilla's and Thorn's HUD items
 
 Because it's a bit troublesome to create a new UI for an example,
-we've carefully commented the [Fist](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClient/Modules/HUD/Fist.cs)
+we've carefully commented the [Fist](https://github.com/end-4/ultrakill-thorn-client/blob/main/ThornClientModules/HUD/Fist.cs)
 module to serve as an example.
 
 ## Using `HudModule`
