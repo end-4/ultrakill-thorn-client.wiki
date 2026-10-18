@@ -23,7 +23,6 @@ Wanna start right away?  [Modules/Config](https://github.com/end-4/ultrakill-tho
 | Open source license             | **LGPL3** | **MIT**                           | No license              |
 | Config format                   | JSON      | Newline-separated key-value pairs | **BepInEx (TOML-like)** |
 | (Disk) Hot reload               | ✅        | ❌                                | ❌                      |
-| UI accessible with a keybind    | ✅        | ✅                                | ✅                      |
 | Custom UI for config entries    | ✅        | ✅                                | ❌                      |
 | Purely a config system          | 〰️        | ✅                                | ✅                      |
 | Supports presets                | ❌        | ✅                                | ❌                      |
