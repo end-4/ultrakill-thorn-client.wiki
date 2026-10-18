@@ -23,15 +23,14 @@ Wanna start right away?  [Modules/Config](https://github.com/end-4/ultrakill-tho
 | Open source license             | **LGPL3** | **MIT**                           | No license              |
 | Config format                   | JSON      | Newline-separated key-value pairs | **BepInEx (TOML-like)** |
 | (Disk) Hot reload               | ✅        | ❌                                | ❌                      |
-| UI accessible with a keybind    | ✅        | 〰️                                | ✅                      |
+| UI accessible with a keybind    | ✅        | ✅                                | ✅                      |
 | Custom UI for config entries    | ✅        | ✅                                | ❌                      |
 | Purely a config system          | 〰️        | ✅                                | ✅                      |
 | Supports presets                | ❌        | ✅                                | ❌                      |
 | Documentation                   | ✅        | ✅                                | ❌                      |
 
 - _\* Bold indicates superior text item. BepInEx config has the bonus of being editable through mod managers like r2modman._
-- _\** PluginConfigurator has a keybind to open the UI, but it's not yet released_
-- _\*** The Thorn\_Core package no longer offers modules on its own, but still has more things than a traditional config mod, as it's a utility client system..._
+- _\** The Thorn\_Core package no longer offers modules on its own, but still has more things than a traditional config mod, as it's a utility client system..._
 
 Is Thorn for you? Start here: [Modules](https://github.com/end-4/ultrakill-thorn-client/wiki/Modules)
 
