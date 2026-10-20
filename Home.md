@@ -41,4 +41,4 @@ Currently, Thorn is the only HUD system library for ULTRAKILL that's working and
 
 # Need help?
 
-Come talk to `@end_4` (or just ask around) in the [ULTRAKILL Modding](https://discord.gg/fWkjujW8qY) Discord server
+Feel free to post a question in the [Discussions](https://github.com/end-4/ultrakill-thorn-client/discussions) section
